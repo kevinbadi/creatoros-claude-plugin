@@ -2,7 +2,7 @@
 name: first-comment
 description: "Post with a first comment: a comment the account adds right after the post publishes, usually holding the link (LinkedIn and Instagram, where links in captions hurt reach or don't work), extra hashtags or a call to action. Works on Instagram, Facebook, LinkedIn, YouTube and Threads, and on TikTok as a pinned comment. Use when the user says put the link in the first comment, add a first comment, pin a comment, or link in comments. Writes the comment, confirms, and posts or schedules."
 metadata:
-  version: "2"
+  version: "3"
   group: "Posty"
   title: "First Comment"
 ---
@@ -36,9 +36,10 @@ or hashtags, with a comment-to-DM automation sending the link.
 
 ## 2. Write the comment
 
-Short and specific, e.g. "Full guide here: https://..." or "Grab the template: https://...". Use the offer's link
-from Smarty when it matches the post. A short link from `links_create` lets the user see clicks later
-(`links_stats`).
+Short and specific, e.g. "Full guide here: https://..." or "Grab the template: https://...". When an offer from
+Smarty matches the post, use its tracked link (`offers[].trackedUrl`, e.g. go.creatoros.ca/skool/yourgroup) with
+`?s=first-comment` added. Any other link: `links_create` makes a tracked one that names the site it goes to. Either
+way the user sees the clicks later in `links_stats`.
 
 ## 3. Confirm, then post
 

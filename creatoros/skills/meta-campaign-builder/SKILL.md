@@ -2,7 +2,7 @@
 name: meta-campaign-builder
 description: Build and launch a Meta (Facebook + Instagram) ad campaign end to end through the Creator OS API - objective, budget and bid strategy, conversion goal (pixel event, custom conversion or instant form), audience (locations, age, gender, interests, behaviors, job titles, income, saved audiences) with a live reach estimate, placements, image / video / carousel creative, Meta's own previews, a validateOnly dry run, the human's confirmation, launch and a status check. Use when asked to create, launch, set up or plan a Meta, Facebook or Instagram ad campaign (not just boost a post). Needs the Creator OS Ads add-on and a connected Meta ad account.
 metadata:
-  version: "4"
+  version: "5"
   group: "Ads"
   title: "Meta Campaign Builder"
   beta: "true"
@@ -87,8 +87,9 @@ For any ad with a website link, add `tracking` to the create / messaging / call 
 
 UTM tags land on Meta's `url_tags` (Meta fills in `{{...}}` macros) so the human's analytics attributes each visit;
 `pixelId` lets Meta measure page views and sign-ups even on a traffic campaign. To count clicks in Creator OS too,
-`POST /v1/links { url, title }` → use `short_url + "?s=meta-ads"` as `linkUrl` (the ad then shows go.creatoros.ca as its
-domain, so only when the human wants that). Change tags on a live ad: `PATCH /v1/ads/{adId}/tracking-tags { urlTags }`
+`POST /v1/links { url, title }` → use `short_url + "?s=meta-ads"` as `linkUrl` (the link names the site it goes to,
+e.g. go.creatoros.ca/shopify/..., but the ad shows go.creatoros.ca as its domain, so only when the human wants that).
+An offer in Smarty already has one: `offers[].trackedUrl` from `smarty_get`. Change tags on a live ad: `PATCH /v1/ads/{adId}/tracking-tags { urlTags }`
 (rebuilds the creative, which goes through review again); read them with `GET` on the same path.
 
 ## 2. Budget, schedule and bid strategy

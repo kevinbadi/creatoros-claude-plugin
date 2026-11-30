@@ -2,7 +2,7 @@
 name: x-dm-agent
 description: "Set up Chatty to answer X (Twitter) DMs automatically in the brand's voice: replies, links to offers, and keyword funnels (someone DMs APP, they get the link). Use when the user says answer my X DMs, auto reply on Twitter, or set up a DM agent for X. DMs only: X sends no comment events, so replies under posts aren't automated. Checks the account, writes the instructions from Smarty, tests, turns it on after a yes, and shows how to watch it."
 metadata:
-  version: "1"
+  version: "2"
   group: "Chatty"
   title: "X DM Agent"
   beta: "true"
@@ -40,7 +40,10 @@ isn't set up, offer the `smarty-brand-kit` skill first, or ask for the basics.
 
 - `message_prompt`: from Smarty: who they are, what they sell, tone, what never to say, when to send a link,
   when to hand off. X DMs read best short: one or two sentences.
-- `links`: `[{ label, url }]` from Smarty's offers.
+- `links`: `[{ label, url }]` from Smarty's offers, using each offer's `trackedUrl` (the go.creatoros.ca/<site>/<name>
+  link Smarty made for it, so every click is counted; Chatty adds `?s=chatty` itself). An offer with only `url`: make one
+  with `links_create`. Keyword replies use the same tracked link with `?s=dm-<keyword>` added (e.g. `?s=dm-app`), so each
+  funnel's clicks show separately in `links_stats`.
 - `keywords`: `[{ keyword, reply }]`, e.g. `{ keyword: "APP", reply: "Here you go: https://..." }`. Pair it with
   posts that say "DM me APP".
 - `platforms`: the current list plus `twitter`. If it's empty (every platform), ask whether to keep it that way.
@@ -69,3 +72,20 @@ first day. Manual replies: `list_conversations` (`platform: "twitter"`), `list_m
 with `chatty_update` `enabled: false`.
 
 Offer `/schedule-post` for a "DM me APP" post to start the funnel.
+
+## 8. Work the inbox
+
+For DMs a person (or you, the agent, on request) answers by hand. Show every message to the user and get a yes
+before sending anything.
+
+1. `inbox_unread_count` with `platform: "twitter"`: how many threads wait. Then `list_conversations` with
+   `platform: "twitter"`, `unread: true` (`updated_since` gives only what changed since a time).
+   Looking for someone: `inbox_search_conversations` with `query` (their name, username or words they wrote).
+2. Open one: `inbox_get_conversation`, then `list_messages` (`conversation_id`, `account_id`). A file in a message:
+   `inbox_attachment` gives a fresh link (the network's links expire).
+3. Reply: `send_message`, with a tracked link from Smarty's offers when a link helps (`trackedUrl` plus
+   `?s=dm`).
+4. `inbox_mark_read` once handled, so the unread count stays true. Done for good: `inbox_set_status` with
+   `status: "archived"` (reversible; `inbox_delete_conversation` is not, so only on an explicit ask).
+5. A message sent by mistake: `inbox_delete_message` (`conversation_id`, `message_id`, `account_id`) removes it.
+   Only on an explicit ask: it can't be undone.

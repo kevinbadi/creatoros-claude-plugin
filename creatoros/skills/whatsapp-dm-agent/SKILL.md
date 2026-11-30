@@ -2,7 +2,7 @@
 name: whatsapp-dm-agent
 description: "Set up Chatty to answer WhatsApp Business messages automatically in the brand's voice: replies, links to offers, and keyword replies (someone texts APP, they get the link). Use when the user says answer my WhatsApp, auto reply on WhatsApp, or set up a WhatsApp agent. Explains the 24-hour rule and templates, checks the number, writes the instructions from Smarty, tests real-looking messages, turns it on after a yes, and shows how to watch it."
 metadata:
-  version: "1"
+  version: "2"
   group: "Chatty"
   title: "WhatsApp DM Agent"
   beta: "true"
@@ -44,7 +44,10 @@ skill first, or ask for the basics.
 - `message_prompt`: from Smarty: who they are, what they sell, tone, what never to say, when to send a link,
   when to hand off to a human. WhatsApp customers expect quick, practical answers (prices, hours, orders, booking):
   pull them from Smarty's FAQs.
-- `links`: `[{ label, url }]` from Smarty's offers.
+- `links`: `[{ label, url }]` from Smarty's offers, using each offer's `trackedUrl` (the go.creatoros.ca/<site>/<name>
+  link Smarty made for it, so every click is counted; Chatty adds `?s=chatty` itself). An offer with only `url`: make one
+  with `links_create`. Keyword replies use the same tracked link with `?s=dm-<keyword>` added (e.g. `?s=dm-app`), so each
+  funnel's clicks show separately in `links_stats`.
 - `keywords`: `[{ keyword, reply }]`, e.g. `{ keyword: "MENU", reply: "Here's the menu: https://..." }`.
 - `platforms`: the current list plus `whatsapp`. If it's empty (every platform), ask whether to keep it that way.
 - `reply_to_messages: true`.
@@ -75,3 +78,21 @@ To reach someone outside the window: `whatsapp_list_templates` (`account_id`, `s
 show the user the filled text and that Meta bills it, then on a yes `whatsapp_send_template` (`account_id`, `to`,
 `template_name`, `template_language`, `template_params`). No approved template yet: `whatsapp_create_template`
 submits one for Meta's review (up to 24 hours). Pause Chatty with `chatty_update` `enabled: false`.
+
+## 8. Work the inbox
+
+For DMs a person (or you, the agent, on request) answers by hand. Show every message to the user and get a yes
+before sending anything.
+
+1. `inbox_unread_count` with `platform: "whatsapp"`: how many threads wait. Then `list_conversations` with
+   `platform: "whatsapp"`, `unread: true` (`updated_since` gives only what changed since a time).
+   Looking for someone: `inbox_search_conversations` with `query` (their name, username or words they wrote).
+2. Open one: `inbox_get_conversation`, then `list_messages` (`conversation_id`, `account_id`). A file in a message:
+   `inbox_attachment` gives a fresh link (the network's links expire).
+3. Reply: `inbox_typing` while writing, then `send_message`, with a tracked link from Smarty's offers when a link helps (`trackedUrl` plus
+   `?s=dm`). A quick ❤️ or 👍 instead of words: `inbox_react` (`message_id`, `emoji`).
+4. `inbox_mark_read` once handled, so the unread count stays true. Done for good: `inbox_set_status` with
+   `status: "archived"` (reversible; `inbox_delete_conversation` is not, so only on an explicit ask).
+5. Meta Business Agent on the number: `inbox_handover` with `action: "take"` before a person answers, so the agent
+   stops replying, and `release` to give the conversation back. `pass` with `target: "ai_agent"` hands it to the
+   agent.

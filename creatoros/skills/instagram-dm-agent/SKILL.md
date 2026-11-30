@@ -2,7 +2,7 @@
 name: instagram-dm-agent
 description: "Set up Chatty to answer Instagram DMs automatically in the brand's voice: replies, links to offers, and keyword funnels (someone DMs APP, they get the link). Use when the user says answer my Instagram DMs, auto reply on Instagram, set up a DM agent, or reply to people who message me on IG. Checks the account, writes the instructions from Smarty, tests real-looking DMs, turns it on after a yes, and shows how to watch what it sends."
 metadata:
-  version: "1"
+  version: "2"
   group: "Chatty"
   title: "Instagram DM Agent"
   beta: "true"
@@ -42,7 +42,10 @@ don't answer the same message.
 
 - `message_prompt`: how to answer DMs, built from Smarty: who they are, what they sell, the tone, what to never
   say, when to send a link, when to hand off to a human ("if someone asks about a refund, say the owner will reply personally").
-- `links`: `[{ label, url }]` from Smarty's offers.
+- `links`: `[{ label, url }]` from Smarty's offers, using each offer's `trackedUrl` (the go.creatoros.ca/<site>/<name>
+  link Smarty made for it, so every click is counted; Chatty adds `?s=chatty` itself). An offer with only `url`: make one
+  with `links_create`. Keyword replies use the same tracked link with `?s=dm-<keyword>` added (e.g. `?s=dm-app`), so each
+  funnel's clicks show separately in `links_stats`.
 - `keywords`: `[{ keyword, reply }]` for funnels. Use Smarty's offer DM keywords, e.g. `{ keyword: "APP",
   reply: "Here you go: https://..." }`. A DM containing the word gets that exact reply.
 - `platforms`: the current list plus `instagram`. If the list is empty (every platform), ask whether to keep it
@@ -73,3 +76,22 @@ Suggest checking it after the first day. Manual replies still work: `list_conver
 `account_id`, `message`) after the user approves the text. To pause, `chatty_update` with `enabled: false`.
 
 Pair it with a comment-to-DM automation (`create_automation`) so people who comment a keyword get the DM too.
+
+## 8. Work the inbox
+
+For DMs a person (or you, the agent, on request) answers by hand. Show every message to the user and get a yes
+before sending anything.
+
+1. `inbox_unread_count` with `platform: "instagram"`: how many threads wait. Then `list_conversations` with
+   `platform: "instagram"`, `unread: true` (`updated_since` gives only what changed since a time).
+   Looking for someone: `inbox_search_conversations` with `query` (their name, username or words they wrote).
+2. Open one: `inbox_get_conversation`, then `list_messages` (`conversation_id`, `account_id`). A file in a message:
+   `inbox_attachment` gives a fresh link (the network's links expire).
+3. Reply: `inbox_typing` while writing, then `send_message`, with a tracked link from Smarty's offers when a link helps (`trackedUrl` plus
+   `?s=dm`). A quick ❤️ or 👍 instead of words: `inbox_react` (`message_id`, `emoji`).
+4. `inbox_mark_read` once handled, so the unread count stays true. Done for good: `inbox_set_status` with
+   `status: "archived"` (reversible; `inbox_delete_conversation` is not, so only on an explicit ask).
+5. Message requests (people who don't follow the account write in as requests): `inbox_accept_request` with the
+   reply that accepts it (it is sent to them).
+6. Another app answering too (a Meta inbox tool or bot): `inbox_handover` with `action: "release"` gives the thread
+   back to it, `pass` (with `target_app_id`) hands it over. Instagram refuses `take` and `request`.
