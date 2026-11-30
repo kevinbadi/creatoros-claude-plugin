@@ -232,6 +232,10 @@ const GUARDED = new Set([
   'network_launch', 'network_settings_update', 'agent_messages_launch', 'agent_messages_pause',
   'chatty_update', 'agent_posts_set_defaults', 'rewards_join', 'blog_update_article',
   'review_post', 'inbox_accept_request', 'inbox_handover', 'inbox_edit_message', 'inbox_delete_message', 'inbox_delete_conversation',
+  'automation_rules_decide', 'automation_templates_install', 'automation_templates_delete', 'automation_controls_set',
+  'dm_flows_start', 'dm_flows_restore_version', 'sequences_set_status', 'sequences_enroll', 'sequences_delete', 'post_approvals_set',
+  'workspaces_delete', 'workspaces_remove', 'workspaces_move_account',
+  'facebook_blocked_users', 'post_comments_toggle', 'highlevel_act',
 ])
 const NEEDS_VALIDATION = new Set(['ads_create_ad', 'ads_boost_post'])
 const CANCELLED = 'Cancelled in Creator OS'
