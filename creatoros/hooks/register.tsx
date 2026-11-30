@@ -217,6 +217,7 @@ const GUARDED = new Set([
   'delete_automation', 'delete_webhook', 'blog_delete_article',
   'workflows_create', 'workflows_from_template', 'workflows_set_status', 'workflows_delete', 'workflows_run', 'dm_flows_set_status', 'dm_flows_delete', 'automation_rules_create', 'automation_rules_set_status', 'automation_rules_delete', 'automation_request',
   'skool_create_post', 'skool_multi_post', 'skool_delete_post', 'skool_send_message', 'skool_block_user', 'rewards_submit', 'rewards_leave',
+  'skool_classroom_create_course', 'skool_classroom_update_course', 'skool_classroom_delete',
   'ads_create_ad', 'ads_boost_post', 'ads_update_budget', 'ads_set_status', 'ads_delete_ad', 'ads_duplicate', 'ads_request',
   'discord_send_dm', 'discord_delete_message', 'discord_connect_channels', 'discord_set_member_role', 'discord_create_event',
   'whatsapp_send_template', 'whatsapp_create_template', 'broadcasts_send', 'contacts_import', 'platform_request', 'api_request',
@@ -229,6 +230,8 @@ const GUARDED = new Set([
   'variations_post',
   'agent_posts_create', 'agent_posts_release', 'agent_posts_delete', 'smarty_update',
   'network_launch', 'network_settings_update', 'agent_messages_launch', 'agent_messages_pause',
+  'chatty_update', 'agent_posts_set_defaults', 'rewards_join', 'blog_update_article',
+  'review_post', 'inbox_accept_request', 'inbox_handover', 'inbox_edit_message', 'inbox_delete_message', 'inbox_delete_conversation',
 ])
 const NEEDS_VALIDATION = new Set(['ads_create_ad', 'ads_boost_post'])
 const CANCELLED = 'Cancelled in Creator OS'
@@ -273,6 +276,13 @@ function summarize(name: string, a: Json, hasValidated: boolean): string {
   } else if (name === 'skool_create_post' || name === 'skool_multi_post') {
     lines.push(`Creator OS will post to Skool${a.community ? ' (' + say(a.community) + ')' : ''}.`)
     if (a.title || a.content) lines.push(`Post: "${excerpt(a.title ?? a.content)}"`)
+  } else if (name === 'skool_classroom_create_course') {
+    lines.push(`Creator OS will create the Skool course "${excerpt(a.title)}" in ${say(a.community)}, ${a.published === true ? 'published' : 'as a draft'}${a.access ? ' with ' + say(a.access) + ' access' : ' (private)'}.`)
+  } else if (name === 'skool_classroom_update_course') {
+    const what = a.published === true ? 'publish' : a.published === false ? 'turn back into a draft' : 'change'
+    lines.push(`Creator OS will ${what} the Skool course ${say(a.course)} in ${say(a.community)}${a.access ? ' (access: ' + say(a.access) + ')' : ''}.`)
+  } else if (name === 'skool_classroom_delete') {
+    lines.push(`Creator OS will permanently delete a Skool ${say(a.what)}${a.id ? ' (' + say(a.id) + ')' : ''} in course ${say(a.course)}.${a.what === 'module' && a.delete_lessons === true ? ' Its lessons are deleted too.' : ''}`)
   } else if (name === 'send_message' || name === 'skool_send_message' || name === 'discord_send_dm' || name === 'slack_send_dm') {
     lines.push('Creator OS will send a direct message.')
     if (a.message ?? a.content ?? a.text) lines.push(`Message: "${excerpt(a.message ?? a.content ?? a.text)}"`)

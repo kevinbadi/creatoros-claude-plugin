@@ -1,7 +1,11 @@
 ---
 name: google-campaign-builder
 description: Build and launch a Google Ads campaign end to end through the Creator OS API - Search (keywords with Keyword Planner research, 3-15 headlines, 2-4 descriptions), Display (two images) or Performance Max (an asset group), locations, a daily budget, Google's own dry run, the human's confirmation, launch and a status check - plus the weekly optimization loop (search terms, keywords and quality score, Google's recommendations, GAQL reports). Use when asked to create, launch, plan or optimize Google Ads, search ads, display ads or Performance Max. Needs the Creator OS Ads add-on and a connected Google Ads account.
-version: 1
+metadata:
+  version: "1"
+  group: "Ads"
+  title: "Google Campaign Builder"
+  beta: "true"
 ---
 
 # Google campaign builder

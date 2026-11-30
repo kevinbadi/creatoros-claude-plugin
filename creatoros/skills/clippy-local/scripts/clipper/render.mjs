@@ -215,9 +215,11 @@ const q = (p) => `'${String(p).replace(/\\/g, '/').replace(/'/g, "'\\''").replac
  * Render the edit. gifs: [{ file, at, dur }] on the output timeline. hookImg: { file, y, end },
  * the hook as TikTok's text box (a PNG from hookbox.py), shown from 0 to `end` s. logoImg:
  * { file, width, y } (fractions of the frame), a brand logo kept on screen for the whole clip,
- * drawn last so captions, the hook and GIFs never cover it. Returns the ffmpeg args (caller runs them).
+ * drawn last so captions, the hook and GIFs never cover it. midImg: { file, y, at, end }, a second text box
+ * (same look as the hook) from `at` to `end` s, e.g. "wait for what she says at the end" on a story clip.
+ * Returns the ffmpeg args (caller runs them).
  */
-export function renderArgs({ src, srcInfo, out, plan, keep, aspect, design, assPath, gifs = [], captionsAt = 'bottom', words = [], hookImg = null, logoImg = null }) {
+export function renderArgs({ src, srcInfo, out, plan, keep, aspect, design, assPath, gifs = [], captionsAt = 'bottom', words = [], hookImg = null, logoImg = null, midImg = null }) {
   const [W, H] = OUTPUT[aspect] ?? OUTPUT['9:16'];
   const fps = design?.fps === 60 && (srcInfo.fps ?? 30) > 45 ? 60 : 30;
   let pieces = piecesOf(plan.segments, keep);
@@ -236,6 +238,8 @@ export function renderArgs({ src, srcInfo, out, plan, keep, aspect, design, assP
   const li = hi + (hookImg ? 1 : 0);
   const outDur = pieces.reduce((acc, p) => acc + (p.b - p.a), 0);
   if (logoImg) args.push('-loop', '1', '-framerate', String(fps), '-t', (outDur + 1).toFixed(2), '-i', logoImg.file);
+  const mi = li + (logoImg ? 1 : 0);
+  if (midImg) args.push('-loop', '1', '-framerate', String(fps), '-t', midImg.end.toFixed(2), '-i', midImg.file);
   const chains = [];
   const concatIn = [];
   pieces.forEach((p, i) => {
@@ -256,6 +260,12 @@ export function renderArgs({ src, srcInfo, out, plan, keep, aspect, design, assP
     chains.push(`[${hi}:v]format=rgba,fade=t=in:st=0:d=0.08:alpha=1,fade=t=out:st=${fadeOut.toFixed(2)}:d=0.2:alpha=1[hk]`);
     chains.push(`[${last}][hk]overlay=(W-w)/2:${Math.round(hookImg.y)}:eof_action=pass[hko]`);
     last = 'hko';
+  }
+  if (midImg) {
+    const fadeOut = Math.max(midImg.at + 0.1, midImg.end - 0.2);
+    chains.push(`[${mi}:v]format=rgba,fade=t=in:st=${midImg.at.toFixed(2)}:d=0.15:alpha=1,fade=t=out:st=${fadeOut.toFixed(2)}:d=0.2:alpha=1[md]`);
+    chains.push(`[${last}][md]overlay=(W-w)/2:${Math.round(midImg.y)}:enable='between(t,${midImg.at.toFixed(2)},${midImg.end.toFixed(2)})':eof_action=pass[mdo]`);
+    last = 'mdo';
   }
   const gifY = captionsAt === 'top' ? Math.round(H * 0.58) : Math.round(H * 0.3);
   gifs.forEach((g, k) => {

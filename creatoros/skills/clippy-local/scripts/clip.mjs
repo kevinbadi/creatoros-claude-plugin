@@ -368,13 +368,28 @@ async function render(dirArg, opt) {
           console.error(`${label}: hook box failed, using the caption style (${e.message})`);
         }
       }
+      // Optional second line (pick.mid_hook), about 10 s in, for a story / drama clip.
+      let midImg = null;
+      const mid = noDash(pick.mid_hook ?? '');
+      if (dsg.hook && mid && dsg.hook_background && total >= 16) {
+        const png = path.join(work, 'mid.png');
+        try {
+          await run(PYTHON, [path.join(ENGINE, 'hookbox.py'), mid, png, '--width', String(W),
+            '--font', path.join(FONTS_DIR, (FONT_FILES[dsg.hook_font] ?? FONT_FILES.tiktok_sans_semibold)[0]),
+            '--color', dsg.hook_color, '--background', dsg.hook_background, '--size', '62']);
+          const at = Number(pick.mid_at) > 0 ? Number(pick.mid_at) : Math.max(5, Math.min(10, total - 6));
+          midImg = { file: png, y: Math.round(H * (SEAMED.has(kind) ? 0.05 : 0.11)), at, end: Math.min(total - 0.5, at + 3.5) };
+        } catch (e) {
+          console.error(`${label}: mid line failed, skipped (${e.message})`);
+        }
+      }
       const ass = buildAss({ words: outWords, design: dsg, W, H, hook: hookImg ? null : hook, duration: total, seamY: seam ?? (kind === 'split' ? H / 2 : null), seamAt, kind });
       const assPath = path.join(work, 'captions.ass');
       fs.writeFileSync(assPath, ass);
 
       console.error(`${label}: rendering`);
       const out = path.join(outDir, `clip_${n}.mp4`);
-      const r = renderArgs({ src, srcInfo: info, out, plan, keep, aspect, design: dsg, assPath, gifs: [], captionsAt: dsg.position, words, hookImg });
+      const r = renderArgs({ src, srcInfo: info, out, plan, keep, aspect, design: dsg, assPath, gifs: [], captionsAt: dsg.position, words, hookImg, midImg });
       await run(FFMPEG, r.args, { timeout: 30 * 60_000 });
       const cover = path.join(outDir, `cover_${n}.jpg`);
       await run(FFMPEG, ['-y', '-loglevel', 'error', '-ss', String(Math.min(1.2, r.duration / 3)), '-i', out, '-frames:v', '1', '-q:v', '3', cover]);

@@ -1,7 +1,11 @@
 ---
 name: reverse-engineer-report
-description: Write the Reverse engineer marketing report yourself, on your own Claude, from the research the Creator OS server already did. Use when a reverse_engineer run is in status awaiting_agent (reverse_engineer_get shows agent_task): look at the studied winning videos' frame sheets, read their measurements and transcripts, reverse engineer the editing styles into SKILL.md files, map topics, hooks and comment-to-DM funnels, write 15+ video ideas for the business, and submit report.json with reverse_engineer_submit_report.
-version: 1
+description: "Write the Reverse engineer marketing report yourself, on your own Claude, from the research the Creator OS server already did. Use when a reverse_engineer run is in status awaiting_agent (reverse_engineer_get shows agent_task): look at the studied winning videos' frame sheets, read their measurements and transcripts, reverse engineer the editing styles into SKILL.md files, map topics, hooks and comment-to-DM funnels, write 15+ video ideas for the business, and submit report.json with reverse_engineer_submit_report."
+metadata:
+  version: "1"
+  group: "Scrolly"
+  title: "Research Report"
+  beta: "true"
 ---
 
 # Reverse engineer report (written by your agent)

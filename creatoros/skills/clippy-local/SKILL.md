@@ -1,7 +1,10 @@
 ---
 name: clippy-local
 description: Run Clippy, the Creator OS clipper, on your own machine with your own Claude doing the thinking. Download a stream, podcast or video, transcribe it locally, pick the best moments yourself, render captioned vertical clips (speaker tracking, split screens, TikTok-style hook box, word-by-word captions, dead air cut) with the same engine Creator OS runs, review them, then upload them to Creator OS so an autopilot's pages post them (and submit them to its Content Rewards campaign). No AI key and no server AI cost. Use when the user wants to clip a video locally, clip with their own Claude Code plan, or render clips on their machine.
-version: 1
+metadata:
+  version: "1"
+  group: "Clippy"
+  title: "Clip on Your Computer"
 ---
 
 # Clippy, local
@@ -68,6 +71,8 @@ Times are seconds in the original video (the `s` value in each transcript line).
 - Length: between the minimum and maximum after drops. Shorter is better: aim for 20 to 40 s unless the story needs more.
 - `title`: a searchable post title, 70 characters max. `hook`: on-screen text for the first seconds, 3 to 7 words, adds the stake or twist the first sentence does not say (never restates it), and the clip pays it off.
 - `score`: your honest 0 to 100 on the Virality rubric: hook 25, retention 20, topic 15, emotion 15, clarity 10, shareability 10, platform fit 5. Most moments land 45 to 75; 75+ only for one you would bet on. An autopilot's pages only post clips at or above its bar (default 67), so do not inflate it.
+- `mid_hook` (optional): for a story, drama or flirting clip whose payoff lands at the end and that runs 20 s or more, a second on-screen line shown about 10 s in (`mid_at` sets the second) that keeps people to the end without giving it away: "omg wait for what she says at the end". Leave it out on shot and reaction clips.
+- `layout` (optional, per pick): `blur` shows the whole frame over a blurred fill. Use it on golf / sports shots and wide scenes where a speaker crop would miss the person or the ball.
 - `fixes`: words the transcript clearly misheard (names, places, brands, slang), so the captions are spelled right.
 - No em dashes or en dashes anywhere. Same language as the video.
 
