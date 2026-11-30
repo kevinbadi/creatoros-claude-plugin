@@ -16,7 +16,7 @@ This skill runs on your own machine with your own agent (Claude Code or any agen
 scripts live in the Creator OS editing pack:
 
 1. If `${CREATOROS_EDIT_HOME:-$HOME/.creatoros/edit-skills}/skills/gadzhi-edit` doesn't exist, call the Creator OS MCP
-   tool `editing_pack` (or `GET https://api.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
+   tool `editing_pack` (or `GET https://mcp.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
    returns a download link and the install command: download the zip and unzip it into that folder.
 2. Once per install, from the pack root: `bash setup.sh` (needs ffmpeg, Python 3 and Node 20+; it installs the
    Python requirements and downloads the public models and sound effects the pack doesn't ship).
@@ -122,7 +122,7 @@ WD=work/<slug>-gadzhi && mkdir -p $WD/{renders,logos} && cp "<your footage>" $WD
    (`ffmpeg -i renders/final.mp4 -vf "fps=2,scale=320:-1,tile=8x8" renders/sheet.jpg`) and check loudness is about
    -14 LUFS (`ffmpeg -i renders/final.mp4 -af ebur128 -f null -`).
 
-Output: `work/<slug>-gadzhi/renders/final.mp4`. To post it: upload with `POST https://api.creatoros.ca/v1/media` (or MCP
+Output: `work/<slug>-gadzhi/renders/final.mp4`. To post it: upload with `POST https://mcp.creatoros.ca/v1/media` (or MCP
 `create_upload_link` / `upload_media_from_url`), then `create_post` / `POST /v1/posts` with `post_type: "long_video"`, only when
 you say to.
 

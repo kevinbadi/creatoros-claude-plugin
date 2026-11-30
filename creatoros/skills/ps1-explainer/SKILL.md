@@ -16,7 +16,7 @@ This skill runs on your own machine with your own agent (Claude Code or any agen
 scripts live in the Creator OS editing pack:
 
 1. If `${CREATOROS_EDIT_HOME:-$HOME/.creatoros/edit-skills}/skills/ps1-explainer` doesn't exist, call the Creator OS MCP
-   tool `editing_pack` (or `GET https://api.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
+   tool `editing_pack` (or `GET https://mcp.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
    returns a download link and the install command: download the zip and unzip it into that folder.
 2. Once per install, from the pack root: `bash setup.sh` (needs ffmpeg, Python 3 and Node 20+; it installs the
    Python requirements and downloads the public models and sound effects the pack doesn't ship).
@@ -129,7 +129,7 @@ ffmpeg -hide_banner -i work/e4-pipeline/renders/final.mp4 -af ebur128 -f null - 
 ## Post it
 
 Only when you say so. Upload `work/<project>/renders/final.mp4` with the Creator OS MCP `upload_media_from_url` /
-`create_upload_link` (or `POST https://api.creatoros.ca/v1/media` with your `CREATOROS_API_KEY`), then publish with
+`create_upload_link` (or `POST https://mcp.creatoros.ca/v1/media` with your `CREATOROS_API_KEY`), then publish with
 MCP `create_post` (or `POST /v1/posts`). For the comment-keyword CTA, set up a Creator OS comment-to-DM automation on
 the same keyword.
 

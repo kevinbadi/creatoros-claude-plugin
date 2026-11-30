@@ -16,7 +16,7 @@ This skill runs on your own machine with your own agent (Claude Code or any agen
 scripts live in the Creator OS editing pack:
 
 1. If `${CREATOROS_EDIT_HOME:-$HOME/.creatoros/edit-skills}/skills/motion-styles` doesn't exist, call the Creator OS MCP
-   tool `editing_pack` (or `GET https://api.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
+   tool `editing_pack` (or `GET https://mcp.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
    returns a download link and the install command: download the zip and unzip it into that folder.
 2. Once per install, from the pack root: `bash setup.sh` (needs ffmpeg, Python 3 and Node 20+; it installs the
    Python requirements and downloads the public models and sound effects the pack doesn't ship).
@@ -88,7 +88,7 @@ Work in a project folder you choose, e.g. `work/<slug>-motion/` (create it with 
    `ffmpeg -i renders/final.mp4 -i narration.wav -filter_complex "[0:a][1:a]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest renders/final_vo.mp4`
 6. **Deliver:** the finished file is `work/<slug>-motion/renders/final.mp4` (or `final_vo.mp4`).
 7. **Posting (only when the creator says to):** upload through Creator OS (MCP `create_upload_link` / `upload_media_from_url`,
-   or `POST https://api.creatoros.ca/v1/media` with `CREATOROS_API_KEY`), then publish with MCP `create_post` or
+   or `POST https://mcp.creatoros.ca/v1/media` with `CREATOROS_API_KEY`), then publish with MCP `create_post` or
    `POST /v1/posts`.
 
 ## Rules

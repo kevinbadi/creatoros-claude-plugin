@@ -16,7 +16,7 @@ This skill runs on your own machine with your own agent (Claude Code or any agen
 scripts live in the Creator OS editing pack:
 
 1. If `${CREATOROS_EDIT_HOME:-$HOME/.creatoros/edit-skills}/skills/youtube-to-heygen-video` doesn't exist, call the Creator OS MCP
-   tool `editing_pack` (or `GET https://api.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
+   tool `editing_pack` (or `GET https://mcp.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
    returns a download link and the install command: download the zip and unzip it into that folder.
 2. Once per install, from the pack root: `bash setup.sh` (needs ffmpeg, Python 3 and Node 20+; it installs the
    Python requirements and downloads the public models and sound effects the pack doesn't ship).
@@ -79,7 +79,7 @@ Read `script.txt` before posting: check every fact and number is true coming fro
 
 The raw avatar video is a talking head on black. To finish it, run an edit skill on `renders/avatar.mp4` (captions,
 b-roll), and make a cover with `vertical-video-thumbnail`. To post: upload with Creator OS (`POST
-https://api.creatoros.ca/v1/media` with your `CREATOROS_API_KEY`, or MCP `create_upload_link` / `upload_media_from_url`) and
+https://mcp.creatoros.ca/v1/media` with your `CREATOROS_API_KEY`, or MCP `create_upload_link` / `upload_media_from_url`) and
 publish with MCP `create_post` / `POST /v1/posts` as a `short_video`, using `caption.txt`. To send the promised
 resource to commenters, set up a comment-to-DM automation on the CTA keyword (MCP `create_automation`).
 

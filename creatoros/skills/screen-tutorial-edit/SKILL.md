@@ -14,7 +14,7 @@ This skill runs on your own machine with your own agent (Claude Code or any agen
 scripts live in the Creator OS editing pack:
 
 1. If `${CREATOROS_EDIT_HOME:-$HOME/.creatoros/edit-skills}/skills/screen-tutorial-edit` doesn't exist, call the Creator OS MCP
-   tool `editing_pack` (or `GET https://api.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
+   tool `editing_pack` (or `GET https://mcp.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
    returns a download link and the install command: download the zip and unzip it into that folder.
 2. Once per install, from the pack root: `bash setup.sh` (needs ffmpeg, Python 3 and Node 20+; it installs the
    Python requirements and downloads the public models and sound effects the pack doesn't ship).
@@ -338,7 +338,7 @@ seconds"*. The payoff is a reaction line plus the comment CTA.
 
 Post through Creator OS, never a platform's own upload:
 
-1. Upload `renders/final.mp4` with `POST https://api.creatoros.ca/v1/media` (raw body +
+1. Upload `renders/final.mp4` with `POST https://mcp.creatoros.ca/v1/media` (raw body +
    `?filename=final.mp4`, bearer `$CREATOROS_API_KEY`), or MCP `create_upload_link` /
    `upload_media_from_url`.
 2. Publish with MCP `create_post` / `POST /v1/posts` as a `short_video`, with the caption from the

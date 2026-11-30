@@ -16,7 +16,7 @@ This skill runs on your own machine with your own agent (Claude Code or any agen
 scripts live in the Creator OS editing pack:
 
 1. If `${CREATOROS_EDIT_HOME:-$HOME/.creatoros/edit-skills}/skills/vertical-video-thumbnail` doesn't exist, call the Creator OS MCP
-   tool `editing_pack` (or `GET https://api.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
+   tool `editing_pack` (or `GET https://mcp.creatoros.ca/v1/skills/editing-pack` with your Creator OS API key). It
    returns a download link and the install command: download the zip and unzip it into that folder.
 2. Once per install, from the pack root: `bash setup.sh` (needs ffmpeg, Python 3 and Node 20+; it installs the
    Python requirements and downloads the public models and sound effects the pack doesn't ship).
@@ -32,7 +32,7 @@ scripts live in the Creator OS editing pack:
 - **An image model**, on your own account, one of:
   - **treg** (`TREG_TOKEN`, optional `TREG_ORG`): Nano Banana Pro, about $0.03 a cover. Runs first. treg needs public
     URLs for the references, so they're hosted through Creator OS: set `CREATOROS_API_KEY` (`POST
-    https://api.creatoros.ca/v1/media`).
+    https://mcp.creatoros.ca/v1/media`).
   - **fal.ai** (`FAL_KEY`): `nano-banana-pro/edit`, then `nano-banana-2/edit`. Runs if treg is missing or fails.
   - Neither: the cover is composited from your first photo on a dark plate with platform logos (no AI scene).
 - **Captions:** `ANTHROPIC_API_KEY` (optional `CAPTION_MODEL`) or an Ollama gateway (`OLLAMA_API_KEY`, optional
@@ -186,7 +186,7 @@ If the video is about Creator OS, the image model leaves an empty patch at the u
 
 ## Posting (only when you say so)
 
-Upload the video and the cover with Creator OS (`POST https://api.creatoros.ca/v1/media` with your
+Upload the video and the cover with Creator OS (`POST https://mcp.creatoros.ca/v1/media` with your
 `CREATOROS_API_KEY`, or MCP `upload_media_from_url` / `create_upload_link`) and publish with MCP `create_post` /
 `POST /v1/posts` as a `short_video` with the cover as `coverUrl` and `caption.txt` as the text (use
 `caption-threads.txt` for Threads). For the DM, set up a comment-to-DM automation on the keyword (MCP
