@@ -236,6 +236,7 @@ const GUARDED = new Set([
   'dm_flows_start', 'dm_flows_restore_version', 'sequences_set_status', 'sequences_enroll', 'sequences_delete', 'post_approvals_set',
   'workspaces_delete', 'workspaces_remove', 'workspaces_move_account',
   'facebook_blocked_users', 'post_comments_toggle', 'highlevel_act',
+  'post_recycle', 'x_engage', 'comment_actions', 'messenger_setup',
 ])
 const NEEDS_VALIDATION = new Set(['ads_create_ad', 'ads_boost_post'])
 const CANCELLED = 'Cancelled in Creator OS'
