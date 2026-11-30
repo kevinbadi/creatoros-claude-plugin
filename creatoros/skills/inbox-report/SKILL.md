@@ -10,32 +10,10 @@ metadata:
 
 # Inbox Report
 
-A clear read on the inbox from its real numbers, with three things to change.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "inbox-report"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. The window
-
-Default the last 30 days (`from_date` 30 days ago, `to_date` today), or the user's. Note the exact range.
-
-## 2. Pull the numbers
-
-`inbox_report` with each `report`:
-- `volume`: messages in and out per day.
-- `heatmap`: day x hour of incoming messages.
-- `response_time`: how fast replies go out (median and slow tail).
-- `sources`: which networks and entry points (ads, comments, stories) start conversations.
-- `top_accounts`: the busiest accounts.
-
-Filter with `platform` or `account_id` when the user asks about one.
-
-## 3. Write the report
-
-Short sections: totals and trend, when people message (the top 3 hours as plain times in the user's timezone), how
-fast they get answers, where conversations come from, busiest accounts. Every number comes from a tool call.
-
-## 4. Three moves
-
-End with three specific changes, e.g. "Most DMs land 8 to 10pm and wait 6 hours: turn on Chatty for those hours",
-"Story replies start 40% of conversations: add a question sticker to every story", "Instagram answers 3x slower than
-Facebook". Offer the skill that does each (a DM agent, `inbox-zero`, `messenger-setup`).
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

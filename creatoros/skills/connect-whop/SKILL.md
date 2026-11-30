@@ -9,36 +9,10 @@ metadata:
 
 # Connect Whop
 
-Content Rewards pays into the user's Whop account. Connecting it lets Creator OS read the balance so earnings show
-next to the clips that made them. It reads only: nothing is withdrawn or moved.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to
-every tool below. One Whop login covers every workspace of the plan. On an à la carte plan, pass the workspace
-number from `workspaces_map` as `set` on the `rewards_*` tools (default 1).
+1. Call the Creator OS MCP tool `skills_get` with `name: "connect-whop"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Check first
-
-1. `rewards_status`: Whop pays what Content Rewards earns, so if they aren't signed in to Content Rewards yet,
-   offer `/connect-rewards` first (it can come after, but say so).
-2. `rewards_earnings`. If `connected` is true, show the balance (step 3) and stop.
-
-## 2. Sign in to Whop
-
-1. `rewards_whop_connect`.
-2. Give them the `url` to open in their browser. They sign in with the same Whop account their Content Rewards
-   email uses, and approve the access. Nothing changes until they finish.
-3. Ask them to say when they're done.
-
-## 3. Confirm
-
-`rewards_earnings` again.
-- `connected: true`: show available, pending, earned in the last 30 days and all time, exactly as returned. A new
-  account shows zeros; that's expected.
-- Still `connected: false`: they may have closed the page early or signed in to a different Whop account. Make a
-  fresh link with `rewards_whop_connect` and try once more.
-
-## 4. Report
-
-- Whop connected, and the balance lines above.
-- Where money comes from: posts past a campaign's view minimum that the brand approves (`/review-status`).
-- Next: `/find-campaigns` if they haven't joined one, or `/earnings-report` for the full money view.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

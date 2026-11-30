@@ -10,22 +10,10 @@ metadata:
 
 # Best Time to Post
 
-Times from the account's own data, then the schedule changed to fit.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "best-time-to-post"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. The data
-
-- `get_best_time_to_post` per network (or `account_id`): the days and hours that engaged most.
-- Instagram: `instagram_online_followers` (when followers are online, by hour).
-- `posting_patterns` `posting_frequency`: whether posting more paid off; `content_decay`: how long a post keeps working.
-
-## 2. The answer
-
-Per network: the best 3 slots as plain times in the user's timezone, and how many posts a week the data supports.
-Say how much history it rests on; a new account's answer is weak.
-
-## 3. Set the schedule
-
-`posting_slots_get` shows the current grid. Offer the new one and, on a yes, `posting_slots_set` with the hours and
-timezone, so Posty and `schedule-post` book into them. Re-check in a month.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

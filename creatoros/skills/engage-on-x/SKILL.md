@@ -10,26 +10,10 @@ metadata:
 
 # Engage on X
 
-A short daily engagement session, never bulk actions.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "engage-on-x"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Find the conversations
-
-`smarty_get` for the niche, audiences and competitors. `x_engage` with `action: "search"` and a query per topic
-(keywords, a competitor's handle, a question the audience asks), `limit` 20.
-
-## 2. Pick
-
-From the results: up to 10 accounts worth following (active, on topic, similar size or a bit bigger), 3 to 5 posts
-worth reposting (useful to the user's audience) and 3 to 5 worth replying to. Show them with why.
-
-## 3. Act after approval
-
-`x_engage` `follow` (`target_user_id`), `repost` or `bookmark` (`tweet_id`). Replies: draft each in the brand voice
-and post them from the X app (reply posting isn't automated here). Keep it under about 20 actions a day: X limits and
-flags bulk activity.
-
-## 4. Keep it going
-
-Suggest doing this daily, and turning the best replies into posts (`schedule-post`).
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

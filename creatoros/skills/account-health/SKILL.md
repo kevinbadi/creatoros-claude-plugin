@@ -10,26 +10,10 @@ metadata:
 
 # Account Health
 
-Find what's broken and fix it in one pass.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "account-health"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Check every account
-
-`list_accounts`, then `get_account_health` (per account with `account_id`). Instagram: how many posts it can still
-publish today, `api_read` `/v1/accounts/{acc_id}/instagram/publishing-limit`.
-
-## 2. Report
-
-A table: account, network, status (healthy, needs reconnecting, missing a permission, rate limited) and what it
-breaks (posting, DMs, analytics). Healthy ones in one line.
-
-## 3. Fix
-
-For each one that needs it: `get_connect_link` with its `platform` and give the user the `auth_url`. Missing
-permissions usually mean reconnecting and ticking every box on the network's screen. Instagram features that need
-Facebook Login (hashtag search, audio): say so.
-
-## 4. Confirm
-
-After the user reconnects, run `get_account_health` again and retry any failed posts (`get_post` shows them).
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

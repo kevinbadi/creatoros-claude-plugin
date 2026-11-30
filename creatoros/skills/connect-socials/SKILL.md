@@ -9,46 +9,10 @@ metadata:
 
 # Connect Your Socials
 
-Every agent works on the accounts connected to a workspace, so this comes first. Each network connects with its own
-sign-in link: the user opens it, signs in on that network, and the account lands in the workspace. Nothing is
-posted while connecting.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-## What you need
+1. Call the Creator OS MCP tool `skills_get` with `name: "connect-socials"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-A Creator OS connection (MCP or an API key) on the workspace the accounts belong to. Several clients or niches? Set
-up the workspaces first (`manage-workspaces`), then connect each workspace's accounts from it.
-
-## Steps
-
-1. **See what's there.** `list_accounts`: every account already connected (platform, username, acc_ id) and any
-   that are disconnected. Ask which networks the user wants to add.
-2. **One link per network.** `get_connect_link { platform }` for each: instagram, tiktok, youtube, facebook,
-   linkedin, twitter (X), threads; also discord, slack, whatsapp, wordpress, shopify (needs `shop`, the
-   your-store.myshopify.com address) or gohighlevel. Give the user the `auth_url` to open in their browser.
-3. **What they'll see:**
-   - **Instagram:** sign in with Instagram, or with Facebook when the account is linked to a Facebook Page (needed
-     for hashtag search, trending audio and some insights).
-   - **Facebook and LinkedIn:** after signing in, a page picker: choose the Page (Facebook) or the company page or
-     personal profile (LinkedIn).
-   - **TikTok:** a personal or business account both work.
-   - **YouTube:** the Google account that owns the channel.
-   - **Slack and Discord:** pick the channel; each channel is one connected account.
-4. **Confirm.** When the user says done, `list_accounts` again and show each new account with its username. One
-   didn't land? Send its link again.
-5. **Check health.** `get_account_health` for the new accounts: anything that needs a reconnect or is missing a
-   permission shows up here.
-
-## Then
-
-- `smarty-brand-kit`: teach Smarty the brand, so every agent writes in its voice.
-- `social-analytics`: see where each account stands.
-- `post-everywhere` or `schedule-post`: the first post.
-
-## Common problems
-
-- **Account shows disconnected:** its login expired or the password changed. `get_connect_link` for that network
-  again and sign in; the account keeps its history.
-- **Wrong workspace:** move it with `workspaces_move_account` (see `manage-workspaces`) instead of reconnecting.
-- **Instagram missing hashtag search or audio:** reconnect it through Facebook (step 3).
-- **The plan's account limit:** some plans count accounts per network; the link answers with the limit. Add slots
-  on the Connect page or remove an account first.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

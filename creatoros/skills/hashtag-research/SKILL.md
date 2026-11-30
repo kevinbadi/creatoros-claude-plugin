@@ -10,30 +10,10 @@ metadata:
 
 # Hashtag Research
 
-Real posts behind each hashtag, not a list of guesses.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "hashtag-research"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Pick the tags
-
-From the user, or 5 to 8 drafted from `smarty_get` (pillars, audiences): a mix of broad, niche and branded.
-
-## 2. Pull the posts
-
-`instagram_hashtag_search` per tag (an Instagram account connected with Facebook Login; if it says it needs that login,
-tell the user to reconnect Instagram choosing Facebook). Each gives top and recent posts.
-
-## 3. Read the winners
-
-For each tag's top posts: format (Reel, carousel, photo), the hook (first line or first frame), length, caption style,
-how recent. Note what repeats across the top posts.
-
-## 4. Score the tags
-
-Per tag: how active (recent posts per day), how big the top posts are, how close they are to the brand. Label each
-use, maybe or skip, with one line why.
-
-## 5. Ideas
-
-Five post ideas that copy what wins under the best tags, in the brand's angle, each with the tags to use. Offer to
-draft them (`content-plan`) or study a winner closer (`study-winners`).
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

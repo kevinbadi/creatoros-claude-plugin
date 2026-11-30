@@ -10,28 +10,10 @@ metadata:
 
 # WhatsApp Templates
 
-Templates that get approved the first time.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "whatsapp-templates"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. What it's for
-
-Marketing (offers, news: billed highest), utility (order updates, reminders: about a transaction the person asked
-for) or authentication (codes). Picking the wrong category is the top reason for rejection.
-
-## 2. Write it
-
-`smarty_get` for the voice. Rules Meta enforces: no misleading claims, variables `{{1}}` never at the start or end and
-never two in a row, a sample value for each, no shortened links, an opt-out line on marketing ("Reply STOP to opt
-out"). Buttons: up to 2 call to action (a link, a phone number) or quick replies. Links: the offer's tracked link
-(`offers[].trackedUrl`) works.
-
-## 3. Submit
-
-`whatsapp_create_template` with the name (lowercase_with_underscores), language, category and components, or a
-`library_template_name` from Meta's pre-approved library (fastest). Review takes up to 24 hours.
-
-## 4. Status
-
-`whatsapp_list_templates`: approved, pending or rejected with the reason. Rejected: fix what the reason says and submit
-under a new name. Approved: use it in `whatsapp-broadcast` or `whatsapp_send_template`.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

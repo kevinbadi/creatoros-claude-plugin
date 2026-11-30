@@ -10,35 +10,10 @@ metadata:
 
 # DM Sequences
 
-A sequence is one account's list of messages, each sent a set time after the one before, to everyone enrolled. By
-default a person leaves it when they reply or unsubscribe.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "dm-sequences"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Write the steps
-
-`smarty_get` for the voice, the offer and its tracked link (`offers[].trackedUrl` + `?s=sequence`). Draft 3 to 5
-messages with the user, e.g. day 0 welcome + the free thing, day 1 a tip, day 3 a result story, day 5 the offer.
-Short, one idea each, a question at the end. WhatsApp: messages more than 24 hours after the person's last message
-must be approved templates (`whatsapp_list_templates`).
-
-## 2. Save it
-
-`sequences_save` with `account_id`, `platform`, `name` and `steps`:
-`[{ order: 1, delayMinutes: 0, message: { text } }, { order: 2, delayMinutes: 1440, message: { text } }, ...]`
-(`delayMinutes` counts from the previous step; WhatsApp templates go in `template` instead of `message`). It's a
-draft until started. Change it later with `sequences_save` and `sequence_id`.
-
-## 3. Start it and enroll people
-
-1. Explicit yes, then `sequences_set_status` with `status: "active"`.
-2. People join three ways:
-   - By hand: `contacts_list` to find them, then `sequences_enroll` with `contact_ids`.
-   - From a DM flow: an `enroll_sequence` node (`dm-flows`), e.g. everyone who asked for the guide.
-   - From a rule: an automation rule's step (`automation-rules`), e.g. every new lead.
-
-## 4. Report
-
-`sequences_list`: every sequence with enrollment stats. `sequences_get` with `enrollments: true`: each person and
-the step they're on. Take someone out with `sequences_enroll` and `remove: true`; pause the whole drip with
-`sequences_set_status` `paused`; delete with `sequences_delete` on an explicit ask.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

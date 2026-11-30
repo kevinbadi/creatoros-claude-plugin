@@ -10,29 +10,10 @@ metadata:
 
 # Mentions Watch
 
-Every shoutout found and answered, so nobody who talks about the brand is ignored.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "mentions-watch"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Collect
-
-- `inbox_mentions` (Instagram caption and comment tags, LinkedIn organization mentions, last 7 days).
-- Instagram posts the account is tagged in: `api_read` `/v1/accounts/{acc_id}/instagram/tags`.
-- Facebook Page: `api_read` `/v1/accounts/{acc_id}/facebook-tagged-posts` and `/facebook-visitor-posts`.
-
-## 2. Sort
-
-Customers showing the product (UGC), creators and press, questions and complaints, spam. Show them in that order with
-who, where, follower count when known (`instagram_lookup` for an Instagram business account) and a link.
-
-## 3. Reply
-
-Draft a reply for each worth answering, in the brand voice (`smarty_get`): thank customers by name, answer questions,
-take complaints to DMs. After the user approves: Instagram and LinkedIn mentions with
-`api_request` POST `/v1/inbox/mentions/reply` `{ accountId, mediaId, commentId?, message }`; comments on the brand's
-own posts with `reply_to_comment`.
-
-## 4. Use the UGC
-
-For the best customer posts, suggest asking permission to repost (a DM draft), and track a creator's post with
-`track_post` to see how it performs.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

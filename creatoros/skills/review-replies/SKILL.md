@@ -10,29 +10,10 @@ metadata:
 
 # Review Replies
 
-Every review gets a reply that sounds like the owner on a good day.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "review-replies"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Read them
-
-`list_accounts` for the Facebook Pages, then `inbox_reviews` per Page (newest first). Mark which already have a
-reply and which recommend or don't recommend.
-
-## 2. Draft replies
-
-`smarty_get` for the voice, FAQs and rules. Rules for every reply:
-- Use their first name, mention something specific they said, two or three sentences.
-- Positive: thank, add one detail ("glad the 6am class fits your mornings"), invite them back.
-- Negative: thank them for saying it, own it without excuses, offer a fix and a direct way to reach a person. Never
-  argue, never share private details, never offer refunds unless the rules say so.
-
-## 3. Post after approval
-
-Show every draft; the user approves or edits. Then `api_request` POST `/v1/inbox/reviews/{reviewId}/reply`
-`{ accountId, message }`. A reply to change: DELETE the same path, then post the new one.
-
-## 4. Follow up
-
-Unhappy reviewers: offer to draft a DM so the fix happens in private. Recurring complaints go to the user as one
-line each: that's the real report.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

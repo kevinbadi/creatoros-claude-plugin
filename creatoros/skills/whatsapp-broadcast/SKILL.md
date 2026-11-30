@@ -10,31 +10,10 @@ metadata:
 
 # WhatsApp Broadcast
 
-One message to many people, done the way Meta allows.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "whatsapp-broadcast"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Rules (tell the user first)
-
-WhatsApp only allows approved templates for messages that start a conversation, Meta bills each delivery (marketing
-templates cost the most), and only people who agreed to hear from the business may be messaged. People can reply,
-and replies land in the inbox (Chatty can answer).
-
-## 2. The template
-
-`whatsapp_list_templates`: approved ones. None fits: write one with the user and submit it (`whatsapp-templates`),
-then wait for approval (up to 24 hours).
-
-## 3. The audience
-
-`contacts_list` filtered by tag. No contacts yet: `contacts_import` (only people who opted in). Segments: `contact-segments`.
-
-## 4. Draft, check, send
-
-`broadcasts_create` with the template (and its variables, e.g. first name). `broadcasts_add_recipients` with contact
-ids or the segment. Show the user: the message, how many people, the estimated Meta cost. On an explicit yes,
-`broadcasts_send` (now, or `schedule_at`).
-
-## 5. After
-
-`broadcasts_list` for delivered, read and failed counts. Replies: `inbox-zero` or a WhatsApp DM agent.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

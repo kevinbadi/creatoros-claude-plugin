@@ -8,33 +8,12 @@ metadata:
   beta: "true"
 ---
 
-# Ad comments
+# Ad Comments
 
-Ad comments are often buyers asking questions in public. Unanswered ones cost sales, and spam under an ad hurts it.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>`.
+1. Call the Creator OS MCP tool `skills_get` with `name: "ad-comments"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. Collect
-
-`ads_list_ads` for the live ads on Meta and TikTok, then `ads_list_ad_comments` with each `ad_id` (start with the
-ads that spent the most).
-
-## 2. Sort
-
-Group every comment: question, buying intent, objection or complaint, praise, spam or abuse. Questions and buying
-intent first.
-
-## 3. Draft replies
-
-`smarty_get` for the voice, offers, FAQs and links. Draft a short public reply for each question, buying-intent
-comment and objection: answer the question, point to the offer when it fits, never argue. Praise gets a short
-thank you or nothing. Show every draft and ask which to send.
-
-## 4. Act on what's approved
-
-- Meta: reply with `reply_to_comment`, hide spam with `hide_comment` (the regular inbox tools).
-- TikTok: `ads_request` POST `/v1/ads/{adId}/comments/{commentId}/reply` with the text, or
-  `/v1/ads/{adId}/comments/{commentId}/hide`.
-
-Hide spam and abuse; don't hide honest criticism (reply to it instead). Report what was answered and hidden, and
-any question that came up 3+ times, which belongs in the ad copy or Smarty's FAQs.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

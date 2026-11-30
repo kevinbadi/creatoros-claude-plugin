@@ -10,31 +10,10 @@ metadata:
 
 # Shopify Product Launch
 
-Store, discount and posts in one go, with every click tracked.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "shopify-product-launch"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. The product
-
-`shopify_get_store` (connected? `get_connect_link` `shopify` with the store address). `shopify_list_products` to find
-it, or `shopify_create_product` with title, description, price, images and stock. `shopify_set_product_status` to
-make it active when the user says go.
-
-## 2. The discount
-
-`shopify_create_discount`: a launch code (e.g. LAUNCH15, a percentage, an end date). Confirm the amount with the user.
-
-## 3. The link
-
-The product page as a tracked link (`links_create`), with a tag per place it goes (`?s=ig`, `?s=tt`, `?s=dm`).
-
-## 4. The posts
-
-Draft a launch post per network in the brand voice (`smarty_get`): what it is, why now, the code, the link (caption
-on Facebook and LinkedIn, `first_comment` on Instagram). A comment-to-DM funnel ("comment LAUNCH for the link") with
-`create_automation`. Schedule with `schedule-post`, or `post-everywhere` for a video.
-
-## 5. After
-
-`links_stats` for clicks by network, `shopify_list_discounts` for code use, and turn the code off on the end date
-(`shopify_set_discount_state`).
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

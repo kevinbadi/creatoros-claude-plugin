@@ -10,27 +10,10 @@ metadata:
 
 # Weekly Client Report
 
-One page a client actually reads.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-## 1. Which clients
+1. Call the Creator OS MCP tool `skills_get` with `name: "client-report"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-`workspaces_list` with `all: true`. One report per workspace the user names (or all), each with `workspace=<id>`.
-
-## 2. Pull the week (vs the week before)
-
-- Growth: `get_follower_stats`.
-- Content: `get_post_analytics` (posts this week, views, engagement, the top 3).
-- Inbox: `inbox_report` `volume` and `response_time`.
-- Clicks: `links_list` and `links_stats` for the tracked links.
-- Leads and sales signals: `ads_list_leads` if ads run, HighLevel deals if connected (`highlevel_get`).
-
-## 3. Write it
-
-Sections: Highlights (3 bullets with numbers), Growth, Best content (the 3 posts and why they worked), Conversations,
-Clicks and leads, What we did, Next week (3 planned moves). Plain language, no jargon, every number from a tool call,
-the client's brand name from `smarty_get`.
-
-## 4. Send
-
-Give the report as text ready to paste into an email or doc. Offer to make it weekly: an `agent-workflows` workflow on a
-schedule that emails it to the user.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.

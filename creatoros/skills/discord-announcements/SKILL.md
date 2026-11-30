@@ -10,26 +10,10 @@ metadata:
 
 # Discord Announcements
 
-The Discord server as a broadcast channel that feels alive.
+This is a Creator OS skill. Its full playbook loads from your Creator OS account, so it's always the current version:
 
-If the plan has several workspaces, call `workspaces_list` first and ask which one, then pass `workspace=<id>` to every tool below.
+1. Call the Creator OS MCP tool `skills_get` with `name: "discord-announcements"`.
+2. Follow the playbook it returns, step by step, with the Creator OS tools.
 
-## 1. The server
-
-`discord_get_settings` and `discord_list_channels`: which channels are connected (each is its own account).
-`get_connect_link` `discord` to add the server, then `discord_connect_channels` for more channels.
-
-## 2. Announce
-
-Draft the update in the brand voice (`smarty_get`), with a clear title and one call to action (a tracked link,
-`?s=discord`). Post with `create_post` with `platforms: ["discord"]`, `account_ids` for the channels, and `discord`
-options (embeds with title, description and image, or a poll). Then `discord_pin_message` for the important ones and
-`discord_create_thread` to keep the discussion in one place.
-
-## 3. Events
-
-`discord_create_event` for a live session, launch or AMA (name, time, where), then announce it.
-
-## 4. Community
-
-`discord_list_roles` and `discord_set_member_role` for VIPs or buyers. Weekly: suggest a recap post of what happened.
+The full skill comes with any Creator OS plan, including the free trial. If `skills_get` answers that it's locked,
+tell the user to start a trial at https://www.creatoros.ca/subscribe (or sign in), then try again.
