@@ -3,7 +3,7 @@ name: manage-workspaces
 description: "Manage Workspaces: see every workspace on the account with the socials in each, create, rename or delete a workspace, and move a social account from one workspace to another. Use when the user says list my workspaces, which socials are in which workspace, make a new workspace for a client or niche, rename a workspace, delete a workspace, or move my TikTok to the other workspace."
 metadata:
   version: "1"
-  group: "Workspaces"
+  group: "Get started"
   title: "Manage Workspaces"
 ---
 
