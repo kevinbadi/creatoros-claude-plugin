@@ -1,14 +1,43 @@
 ---
 name: kb-robo-longform
-description: "KB-ROBO long-form edit for landscape YouTube videos (1920x1080): navy graphite canvas, big white headers with one orange accent word, chapter eyebrows, a big rounded face card on the right with the animation beside it, ROBO devices (Claude chat UIs, MCP servers, cursor clicks, browsers, flow diagrams, bar races, phones, 3D monitors, recoloured mascots), real logos and real B-roll, a SCREEN layout for screen recordings, no captions, mixed to -14 LUFS. Use when you hand over a raw long-form take to edit in the KB-ROBO / MCP Skills style. Not for shorts (split-animated-talking-head) or the calm warm-charcoal ROBO-only look (robo-edit)."
+description: "YouTube Longform Edit V2 (KB-ROBO): the newest long-form YouTube edit. Turns a raw landscape talking-head take into a finished 1920x1080 video on a navy graphite canvas: your face in a big rounded card on the right, and beside it every idea you say animated on the word, with chapter eyebrows, big white headers with one orange accent word, Claude chat UIs, MCP servers, cursor clicks, browsers, flow diagrams, bar races, phones, 3D monitors, mascots, real logos and real B-roll, plus a SCREEN layout for screen recordings. No captions, sound designed, -14 LUFS. Use when you hand over a raw long-form take to edit for YouTube in the newest style. For the original animated look use YouTube Longform Edit V1 (longform-animated-talking-head); not for vertical shorts."
 metadata:
   version: "1"
   group: "Editing"
-  title: "YouTube Explainer (KB-ROBO)"
+  title: "YouTube Longform Edit V2"
   beta: "true"
 ---
 
-# YouTube Explainer (KB-ROBO)
+# YouTube Longform Edit V2
+
+## What it does
+
+The newest long-form YouTube edit. Hand it a raw landscape take of you talking to camera and it gives back a
+finished, upload-ready 1920x1080 video in the KB-ROBO look: a navy graphite canvas, your face in a big rounded card
+on the right, and the left side building every idea you say as you say it.
+
+## How it works
+
+1. **Cut**: your take is transcribed word by word, and dead air, ums and restarts are cut out (`filler_cut.py`).
+2. **Chapters**: the transcript is split into chapters; each opens on a CHAPTER eyebrow and a big white header
+   with one orange accent word.
+3. **Animate**: one device per idea, landing on the word: Claude chat UIs that type out, MCP servers, cursor
+   clicks, browsers, flow diagrams, bar races, phones, 3D monitors, recoloured mascots, real logos and real B-roll.
+   When you show your screen it switches to the SCREEN layout (the recording big, your face small).
+4. **Finish**: no captions, sound effects on every on-screen action, a music bed under your voice, -14 LUFS.
+5. **Check**: preview frames of every chapter are rendered and looked at before the final render.
+
+## What you get
+
+`work/<slug>-longform/renders/final.mp4`: a 16:9 video ready to upload, plus the preview frames. Post it through
+Creator OS when you say so.
+
+## V1 or V2?
+
+V2 is the default for new long-form videos. **V1** (`longform-animated-talking-head`, YouTube Longform Edit V1) is
+the original animated look: full-screen explainers with massive headers and arrow callouts, or the busier
+hyper-edit layouts with captions.
+
 
 ## Setup (once)
 

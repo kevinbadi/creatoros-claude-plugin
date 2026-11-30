@@ -1,14 +1,44 @@
 ---
 name: longform-animated-talking-head
-description: "Edits a landscape (16:9) YouTube talking-head take into a 1920x1080 animated explainer. Default is the KB system: your face in a big rounded card beside full-screen animated explainers, massive white headers with arrow callouts, workflow diagrams, Claude mascots, real logos and real B-roll, no captions. The older hyper-edit layouts (hero slot with a face card, full-bleed, split, a round face cam over screen recordings) with phrase captions on an accent line are still available. Use when you hand over a long-form, intro, tutorial or full YouTube episode recorded to camera and want it edited. Not for vertical shorts (split-animated-talking-head) or the calm ROBO look (robo-edit)."
+description: "YouTube Longform Edit V1: turns a raw landscape talking-head take (a YouTube episode, tutorial or intro recorded to camera) into a finished 1920x1080 animated edit. Dead air and restarts are cut, then every idea you say gets an animation on the word: full-screen explainers, massive headers with arrow callouts, workflow diagrams, mascots, real logos and real B-roll, with your face in a card beside them (KB system), or the hyper-edit layouts (hero slot, full-bleed, split, round face cam over screen recordings) with phrase captions. Sound designed and levelled to -14 LUFS. Use when you hand over a long-form take and want it edited for YouTube. For the newer navy KB-ROBO look use YouTube Longform Edit V2 (kb-robo-longform); not for vertical shorts."
 metadata:
   version: "1"
   group: "Editing"
-  title: "YouTube Animated Explainer"
+  title: "YouTube Longform Edit V1"
   beta: "true"
 ---
 
-# YouTube Animated Explainer (landscape 1920x1080)
+# YouTube Longform Edit V1
+
+## What it does
+
+Hand it a raw landscape take of you talking to camera (any length, from a 2-minute intro to a full episode) and it
+gives back a finished, upload-ready 1920x1080 YouTube edit. You never touch a timeline.
+
+## How it works
+
+1. **Cut**: your take is transcribed word by word, and dead air, ums and restarts are cut out (`filler_cut.py`).
+2. **Plan**: the agent reads the transcript and picks one visual per idea: a header for every new point, a
+   diagram when you explain a flow, a real logo when you name a tool, real B-roll or a GIF for a reaction.
+3. **Animate**: each visual lands on the exact word you say it. Two systems:
+   - **KB system (default)**: your face in a big rounded card beside full-screen animated explainers, massive
+     white headers with arrow callouts, workflow diagrams and mascots. No captions.
+   - **Hyper-edit layouts**: a faster, busier look with your head in a corner card over an animated hero slot,
+     full-bleed, split and round-face-cam-over-screen-recording layouts, and phrase captions on an accent line.
+4. **Finish**: sound effects on every on-screen action, a music bed that ducks under your voice, -14 LUFS.
+5. **Check**: preview frames from every section are rendered and looked at before the final render.
+
+## What you get
+
+`work/<slug>-longform/renders/final.mp4`: a 16:9 video ready to upload, plus the preview frames. Post it through
+Creator OS when you say so.
+
+## V1 or V2?
+
+V1 is the original animated look with two systems to pick from. **V2** (`kb-robo-longform`, YouTube Longform Edit
+V2) is the newer default: a navy canvas, chapter eyebrows, one orange accent word per header and the ROBO devices
+(Claude chats, MCP servers, cursor clicks, bar races, 3D monitors).
+
 
 ## Setup (once)
 
