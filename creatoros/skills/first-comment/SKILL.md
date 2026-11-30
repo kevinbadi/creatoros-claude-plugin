@@ -1,8 +1,8 @@
 ---
 name: first-comment
-description: "Post with a first comment: a comment the account adds right after the post publishes, usually holding the link (LinkedIn and Instagram, where links in captions hurt reach or don't work), extra hashtags or a call to action. Works on Instagram, Facebook, LinkedIn, YouTube and Threads, and on TikTok as a pinned comment. Use when the user says put the link in the first comment, add a first comment, pin a comment, or link in comments. Writes the comment, confirms, and posts or schedules."
+description: "Post with a first comment: a comment the account adds right after the post publishes, usually holding the link (LinkedIn and Instagram, where links in captions hurt reach or don't work), extra hashtags or a call to action. Works on Instagram, Facebook, LinkedIn, YouTube and Threads, and on TikTok as a pinned comment. Also drops a first comment on a post that's already live (one made through Creator OS or found in the account's posts). Use when the user says put the link in the first comment, add a first comment, comment on my post, drop a comment on my latest reel, pin a comment, or link in comments. Writes the comment, confirms, and posts, schedules or comments."
 metadata:
-  version: "3"
+  version: "4"
   group: "Posty"
   title: "First Comment"
 ---
@@ -65,7 +65,19 @@ Only once the TikTok video is published (`get_post` shows it live):
 Pinning needs the TikTok account connected through TikTok's current login: an older connection answers an error,
 and reconnecting TikTok fixes it. Other networks can't pin comments; there the user pins it in the app.
 
-## 6. Report
+## 6. A post that's already live
+
+For a post that's out already (no first comment was set, or the link changed):
+1. Find it: `list_posts` (posts made through Creator OS) or `list_posts_with_comments` (the account's posts, including
+   ones made in the app), and take its `post_id` and the `account_id` it went out on.
+2. Write the comment (step 2) and confirm it with the user, naming the post (first line of the caption + date).
+3. `reply_to_comment` with `post_id`, `account_id` and `message`, and no `comment_id`: that posts a top-level comment
+   from the account. Do it once per network the post is on (each has its own `post_id` / `account_id`).
+4. TikTok: pin it (step 5). Elsewhere the user pins it in the app if they want it on top.
+5. Check with `list_comments`. If a network refuses a top-level comment on that post, say so and give the text to
+   paste in the app.
+
+## 7. Report
 
 One line per network: posted or scheduled, with the link, and where the first comment went. For Instagram, offer
 the comment-to-DM automation (`create_automation`) so people commenting the keyword get the link by DM.
