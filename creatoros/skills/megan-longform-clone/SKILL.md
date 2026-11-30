@@ -17,7 +17,7 @@ locked v2 pipeline (persona swap, identity guard, single-pass render, every-fram
 
 Presets A and B are the same pipeline with their own persona file, so you can keep two personas (two
 presenters, or two channels) configured side by side. This is preset A: its persona lives in
-`work/personas/a.json`. The other preset is `danny-longform-clone` (preset B, `work/personas/b.json`).
+`work/personas/a.json`. To put your own clone in place of the speaker of any talking-head video, use `heygen-remake-video`.
 
 ## Setup (once)
 
