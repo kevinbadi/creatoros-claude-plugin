@@ -1,6 +1,6 @@
 ---
 name: comment-to-dm
-description: "Set up a comment-to-DM funnel on Instagram and Facebook: when someone comments a keyword on a post (or a live, a story reply or story mention), they get an automatic DM with a link, plus an optional public reply. Use when the user says comment to DM, \"comment the word X and I'll send you the link\", keyword DMs, ManyChat-style funnels, or wants to send a lead magnet. Also checks, edits and pauses existing ones and reads their activity. Explains why X (Twitter) can't do it and points X to DM keywords with Chatty."
+description: "Set up a comment-to-DM funnel on Instagram, Facebook and X: when someone comments a keyword on a post (or a live, a story reply or story mention), they get an automatic DM with a link, plus an optional public reply. Use when the user says comment to DM, \"comment the word X and I'll send you the link\", keyword DMs, ManyChat-style funnels, or wants to send a lead magnet. Also checks, edits and pauses existing ones and reads their activity. On X it answers replies to a post, checked every few minutes."
 metadata:
   version: "1"
   group: "Posty"
